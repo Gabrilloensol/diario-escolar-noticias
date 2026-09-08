@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fffdf8"/>
+    <stop offset="100%" stop-color="#f3eadc"/>
+  </linearGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0f766e"/>
+    <stop offset="100%" stop-color="#164e63"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f59e0b"/>
+    <stop offset="100%" stop-color="#b45309"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1f2937" flood-opacity=".16"/>
+  </filter>
+</defs>
+<rect width="420" height="280" rx="28" fill="#eefcf1"/>
+<g filter="url(#shadow)">
+<rect x="92" y="36" width="236" height="208" rx="22" fill="url(#paper)" stroke="#d6c7ae"/>
+<rect x="118" y="62" width="184" height="22" rx="8" fill="#1f2937"/>
+<text x="210" y="78" font-family="Georgia, serif" font-size="16" fill="#fff" text-anchor="middle">Diario Escolar</text>
+<rect x="118" y="104" width="126" height="10" rx="5" fill="#334155"/>
+<rect x="118" y="124" width="156" height="8" rx="4" fill="#cbd5e1"/>
+<rect x="118" y="140" width="148" height="8" rx="4" fill="#cbd5e1"/>
+<rect x="118" y="156" width="138" height="8" rx="4" fill="#cbd5e1"/>
+<path d="M122 194l18 18 38-46" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="286" cy="190" r="26" fill="#fef3c7"/>
+<path d="M286 174l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#f59e0b"/>
+</g>
+</svg>

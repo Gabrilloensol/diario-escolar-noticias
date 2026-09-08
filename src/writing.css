@@ -1,0 +1,69 @@
+.writing-desk { min-width: 0; }
+.writing-desk-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.writing-desk-toolbar > span { display: flex; align-items: center; gap: 8px; color: var(--teal); font-size: 10px; font-weight: 700; }
+.writing-desk-toolbar > div { display: flex; gap: 5px; }
+.story-sections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; padding-bottom: 18px; }
+.story-sections button { display: flex; align-items: center; gap: 8px; padding: 10px; min-height: 44px; text-align: left; border: 1px solid transparent; border-radius: 4px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+.story-sections button[aria-pressed=true] { color: var(--accent); border-color: #d6aab2; background: #fff; box-shadow: 0 2px 0 #e5c7cd; }
+.story-sections button:hover { background: white; }
+.section-token { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px; border: 1px solid #cbd2ce; border-radius: 50%; font-size: 9px; color: var(--teal); }
+[aria-pressed=true] .section-token { background: var(--accent); color: white; border-color: var(--accent); }
+.writing-surface { border: 1px solid #cbd2ce; border-top: 3px solid var(--teal); background: white; padding: 25px 28px 0; box-shadow: 0 7px 22px #2036330b, 0 3px 0 -1px white, 0 4px 0 -1px #d5dcd7; }
+.writing-section-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; color: var(--muted); font-size: 9px; margin-bottom: 20px; }
+.writing-section-meta span:first-child { color: var(--teal); font-weight: 700; }
+.writing-input-label { display: block; font: 30px/1.2 var(--serif); cursor: text; }
+#writing-hint { color: var(--muted); margin: 9px 0 18px; font-size: 12px; line-height: 1.7; }
+.writing-page { animation: page-section-in .2s ease-out; }
+.writing-page input, .writing-page textarea { display: block; width: 100%; min-width: 0; border: 0; border-radius: 0; padding: 12px 3px; font: 18px/1.9 var(--serif); background: white; color: var(--ink); caret-color: var(--accent); resize: vertical; }
+.writing-page input { font-size: 22px; padding-block: 20px; }
+.writing-page textarea { min-height: 230px; }
+.writing-page input::placeholder, .writing-page textarea::placeholder { color: #818b85; font: italic 18px/1.9 var(--serif); }
+.writing-page input:focus, .writing-page textarea:focus { outline: 2px solid #b6cec4; outline-offset: 5px; }
+.writing-surface-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid #e1e6e3; padding: 14px 0; margin-top: 22px; font-size: 10px; color: var(--muted); }
+.writing-section-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0 22px; }
+.writing-section-controls > span { color: var(--muted); font: italic 13px var(--serif); }
+.writing-reference { border-top: 1px solid var(--line); padding: 15px 0; font-size: 12px; }
+.writing-reference summary { font-weight: 600; cursor: pointer; min-height: 26px; }
+.writing-reference summary svg { display: inline; vertical-align: middle; margin: 0 8px 0 4px; color: var(--teal); }
+.writing-reference dl { display: grid; gap: 12px; margin-block: 18px; }
+.writing-reference dl > div { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 12px; }
+.writing-reference dt { color: var(--muted); font-size: 11px; }
+.writing-reference dd { margin: 0; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.connection-choices { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 14px; }
+.connection-choices button { border: 1px solid var(--line); padding: 8px 11px; min-height: 38px; border-radius: 4px; }
+.connection-choices button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal); }
+.connection-example { border-left: 3px solid #abc8b9; padding: 4px 0 4px 14px; animation: page-section-in .2s ease-out; }
+.connection-example strong { color: var(--teal); }
+.connection-example p { line-height: 1.8; margin-top: 8px; color: var(--muted); }
+.edition [data-paper-field] { position: relative; transition: outline-color .2s, background-color .2s; }
+.edition [data-active=true] { outline: 1px solid #a8bdb1; outline-offset: 6px; background: #f3f8f5; }
+.edition [data-paper-field]:hover > .paper-edit, .edition [data-active=true] > .paper-edit { opacity: 1; }
+.closing-guide { margin-top: 15px; font: italic 13px/1.8 var(--serif); color: var(--muted); }
+.focus-workbar { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 0; margin-bottom: 22px; background: var(--desk); border-bottom: 1px solid var(--line); }
+.focus-workbar > div { display: flex; gap: 9px; align-items: center; }
+.focus-workbar h1 { font: bold 20px var(--serif); margin: 0; }
+.focus-workbar > div > span { border-left: 1px solid var(--line); padding-left: 10px; font-size: 11px; color: var(--teal); }
+.focus-workbar .save-status { font-size: 10px; max-width: 300px; }
+.is-focused .studio-header, .is-focused .workspace-topline, .is-focused .mission-strip, .is-focused .mission-route, .is-focused .mission-passport, .is-focused .stage-heading, .is-focused .step-footer, .is-focused .studio-footer { display: none; }
+.is-focused .mission-desk { margin-bottom: 0; }
+.mission-celebration { position: fixed; right: 24px; bottom: 24px; z-index: 8; width: min(440px, calc(100% - 48px)); margin: 0; box-shadow: 0 10px 35px #20363330; }
+.is-focused .learning-panel { padding-top: 0; }
+.is-focused .live-preview { top: 95px; }
+.is-focused .workspace { padding-bottom: 30px; }
+@keyframes page-section-in { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .writing-desk-toolbar { flex-wrap: wrap; gap: 9px; }
+  .writing-desk-toolbar > div { margin-left: auto; }
+  .story-sections { gap: 4px; }
+  .story-sections button { padding: 8px 5px; gap: 5px; font-size: 10px; }
+  .writing-surface { padding: 20px 18px 0; }
+  .writing-input-label { font-size: 27px; }
+  .writing-section-controls > span { display: none; }
+  .focus-workbar { position: static; gap: 10px; margin-bottom: 18px; }
+  .focus-workbar > div { width: 100%; }
+  .focus-workbar .save-status { max-width: 180px; }
+  .focus-workbar .button { font-size: 10px; padding-inline: 9px; }
+  .writing-reference dl > div { grid-template-columns: 80px minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .writing-page, .connection-example { animation: none; } }
+@media print { .edition [data-active=true] { outline: none; background: none; } }

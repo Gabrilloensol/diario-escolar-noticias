@@ -1,0 +1,17 @@
+{
+  "name": "Diario Escolar - Redacción de Noticias",
+  "short_name": "Diario Escolar",
+  "description": "App breve y guiada para escribir noticias escolares.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f4ec",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
