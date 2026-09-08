@@ -2,6 +2,8 @@
 
 Recurso: **Diario Escolar | Taller de periodismo**
 
+URL publica: <https://diario-escolar-noticias.vercel.app/>
+
 Institucion: Escuela Rural Pullinque, Panguipulli.
 
 Responsable: profesor Gabriel Vergara.
@@ -17,7 +19,7 @@ Esta opcion funciona bien en telefonos y evita que los editores de contenido blo
     Taller interactivo para investigar, redactar, revisar y diagramar
     noticias escolares. El progreso se guarda en el dispositivo utilizado.
   </p>
-  <a href="URL_PUBLICA_DE_VERCEL" target="_blank" rel="noopener noreferrer">
+  <a href="https://diario-escolar-noticias.vercel.app/" target="_blank" rel="noopener noreferrer">
     Abrir Diario Escolar
   </a>
 </article>
@@ -34,7 +36,7 @@ Usar solo si el gestor de la web institucional admite `iframe`. Mantener tambien
 ```html
 <div style="width:100%;min-height:760px;border:1px solid #d7ddd9;background:#f4f6f5;">
   <iframe
-    src="URL_PUBLICA_DE_VERCEL"
+    src="https://diario-escolar-noticias.vercel.app/"
     title="Diario Escolar, taller interactivo de noticias"
     loading="lazy"
     style="display:block;width:100%;height:850px;border:0;"
@@ -42,7 +44,7 @@ Usar solo si el gestor de la web institucional admite `iframe`. Mantener tambien
   ></iframe>
 </div>
 <p>
-  <a href="URL_PUBLICA_DE_VERCEL" target="_blank" rel="noopener noreferrer">
+  <a href="https://diario-escolar-noticias.vercel.app/" target="_blank" rel="noopener noreferrer">
     Abrir Diario Escolar en una ventana nueva
   </a>
 </p>
@@ -56,4 +58,3 @@ Usar solo si el gestor de la web institucional admite `iframe`. Mantener tambien
 - Informar que el borrador se guarda en el navegador del dispositivo y no se sincroniza.
 - En equipos compartidos, usar "Nueva noticia" al terminar para retirar el borrador local.
 - Verificar teclado, lectura movil y apertura del correo institucional desde la pagina publicada.
-

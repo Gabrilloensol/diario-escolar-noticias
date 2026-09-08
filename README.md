@@ -2,6 +2,10 @@
 
 Aplicacion EdTech para guiar a estudiantes en la escritura de una noticia escolar. El recorrido combina modelamiento, reporteo, redaccion, revision formativa, insignias y cierre metacognitivo.
 
+Aplicacion publicada: <https://diario-escolar-noticias.vercel.app/>
+
+Repositorio: <https://github.com/Gabrilloensol/diario-escolar-noticias>
+
 ## Para docentes
 
 1. Inicie la actividad desde la pantalla de proposito.
