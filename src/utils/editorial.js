@@ -1,4 +1,41 @@
-export const publicationDefaults = { layout: "classic", textSize: "normal", section: "Comunidad", photo: "", photoAlt: "", photoCredit: "" };
+import { getSchoolActivity, schoolPhotoCredit } from "../data/schoolActivities.js";
+
+export const publicationDefaults = { layout: "classic", textSize: "normal", section: "Comunidad", photo: "", activityPhotoId: "", photoAlt: "", photoCredit: "" };
+
+export function getPublicationPhoto(state) {
+  const publication = state.publication || {};
+  const activity = getSchoolActivity(state.plan?.activityId);
+  if (activity && activity.id === publication.activityPhotoId) return activity.photo;
+  return /^data:image\/(jpeg|png|webp);base64,/.test(publication.photo || "") ? publication.photo : "";
+}
+
+export function selectReportingActivity(state, id) {
+  const activityId = getSchoolActivity(id)?.id || "";
+  if (activityId === state.plan.activityId) return state;
+  const publication = state.publication;
+  return {
+    ...state,
+    plan: { ...state.plan, activityId },
+    publication: publication.activityPhotoId
+      ? { ...publication, activityPhotoId: "", photoAlt: "", photoCredit: "" }
+      : publication
+  };
+}
+
+export function replacePublicationPhoto(state, { activityId = "", upload = "" } = {}) {
+  const activity = activityId === state.plan.activityId ? getSchoolActivity(activityId) : undefined;
+  if (activityId && !activity) return state;
+  return {
+    ...state,
+    publication: {
+      ...state.publication,
+      photo: upload,
+      activityPhotoId: activity?.id || "",
+      photoAlt: activity?.photoAlt || "",
+      photoCredit: activity ? schoolPhotoCredit : ""
+    }
+  };
+}
 
 export const articleFields = [
   ["headline", "Titular", "El hecho principal, en pocas palabras.", "¿Qué merece saber tu comunidad?"],

@@ -6,11 +6,13 @@ const icons = { eye: Eye, mic: Mic, pen: PenLine, revision: RotateCcw, shield: S
 const levels = ["Explora la noticia", "Construye tu historia", "Cuida tu edición"];
 const routeNames = ["Mirar", "Investigar", "Redactar", "Reescribir", "Revisar", "Reflexionar"];
 
-export default function MissionDesk({ progress, go, studentName }) {
+export default function MissionDesk({ progress, activeStep, go, studentName }) {
   const [open, setOpen] = useState(false);
   const navigate = index => { setOpen(false); go(index); };
   const [celebration, setCelebration] = useState(null);
   const nextLevel = progress.points < 35 ? 35 : progress.points < 70 ? 70 : 100;
+  const current = progress.missions.find(mission => mission.step === activeStep && !mission.done)
+    ?? progress.missions.find(mission => mission.step === activeStep);
   const announced = useRef(new Set(progress.missions.filter(m => m.done).map(m => m.id)));
   useEffect(() => {
     const earned = progress.missions.filter(m => m.done && !announced.current.has(m.id));
@@ -29,13 +31,14 @@ export default function MissionDesk({ progress, go, studentName }) {
     <div className="mission-strip">
       <div className="press-credential"><span className="credential-seal" aria-hidden="true"><Award size={27} strokeWidth={1.4} /><b>{progress.level}</b></span><div><span className="micro-label">PASE DE PRENSA / NIVEL {progress.level}</span><strong>{levels[progress.level - 1]}</strong><span className="credential-owner">{studentName?.trim() || "Corresponsal en formación"}</span><span>{progress.completed} de 6 sellos · {progress.points === 100 ? "Ruta completada" : `${nextLevel - progress.points} PP para ${progress.level < 3 ? "el siguiente nivel" : "completar la ruta"}`}</span></div></div>
       <div className="mission-next"><span className="micro-label">{progress.next ? "TU PRÓXIMA MISIÓN" : "RUTA COMPLETADA"}</span><button onClick={() => navigate(progress.next?.step ?? 5)}>{progress.next?.title || "Comparte lo que aprendiste"}<ArrowRight size={16} /></button></div>
-      <div className="mission-score"><strong>{progress.points}<span>/100</span></strong><span>PUNTOS DE PROCESO</span><progress max="100" value={progress.points} aria-label="Puntos de proceso" /></div>
+      <div className="mission-score"><strong>{progress.points}<span>/100</span></strong><span>Puntos de proceso</span><progress className="sr-only" max="100" value={progress.points} aria-label="Puntos de proceso" /><div className="mission-meter" aria-hidden="true"><div style={{ transform: `scaleX(${progress.points / 100})` }} /></div></div>
       <button className="mission-toggle" aria-expanded={open} aria-controls="mission-passport" onClick={() => setOpen(v => !v)}><span>{open ? "Cerrar misiones" : "Ver misiones"}</span><ChevronDown size={17} /></button>
     </div>
     <nav className="mission-route" aria-label="Recorrido de misiones">{progress.missions.map((mission, index) => {
       const Icon = icons[mission.icon];
-      const active = progress.next?.id === mission.id;
-      return <button key={mission.id} className={`route-node ${mission.done ? "route-done" : ""} ${active ? "route-active" : ""}`} aria-current={active ? "step" : undefined} title={`${mission.title}: ${mission.done ? "sello obtenido" : mission.progress}`} onClick={() => navigate(mission.step)}><span className="route-symbol" aria-hidden="true">{mission.done ? <Check size={19} /> : <Icon size={19} />}</span><span className="route-name">{routeNames[index]}</span><span className="route-state">{mission.done ? "Completada" : active ? "Siguiente" : `Misión 0${index + 1}`}</span></button>;
+      const active = current?.id === mission.id;
+      const recommended = progress.next?.id === mission.id;
+      return <button key={mission.id} className={`route-node ${mission.done ? "route-done" : ""} ${active ? "route-active" : ""}`} aria-current={active ? "step" : undefined} title={`${mission.title}: ${mission.done ? "sello obtenido" : mission.progress}`} onClick={() => navigate(mission.step)}><span className="route-symbol" aria-hidden="true">{mission.done ? <Check size={19} /> : <Icon size={19} />}</span><span className="route-name">{routeNames[index]}</span><span className="route-state">{mission.done ? "Completada" : active ? "En curso" : recommended ? "Sugerida" : "Pendiente"}</span></button>;
     })}</nav>
     {open && <div id="mission-passport" className="mission-passport"><div className="passport-heading"><h2>Tu colección de sellos</h2><p>Señalan acciones registradas, no una calificación. Si retiras datos, la misión vuelve a quedar pendiente.</p></div><div className="mission-grid">{progress.missions.map((mission, index) => {
       const Icon = icons[mission.icon];

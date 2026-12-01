@@ -1,7 +1,8 @@
 import { Camera, PenLine } from "lucide-react";
 import { institution } from "../data/institution.js";
 import InstitutionBrand from "./InstitutionBrand.jsx";
-import { articleFields } from "../utils/editorial.js";
+import { articleFields, getPublicationPhoto } from "../utils/editorial.js";
+import { getSchoolActivity } from "../data/schoolActivities.js";
 
 function editionDate(value) {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "Fecha de edición pendiente";
@@ -14,7 +15,8 @@ export default function Newspaper({ state, compact = false, model = false, onEdi
   const paragraphs = (article.body || "").split(/\n\s*\n|\n/).map(text => text.trim()).filter(Boolean);
   const layout = publication.layout === "magazine" ? "magazine" : "classic";
   const textSize = publication.textSize === "large" ? "large" : "normal";
-  const photo = /^data:image\/(jpeg|png|webp);base64,/.test(publication.photo || "") ? publication.photo : "";
+  const activity = getSchoolActivity(plan.activityId);
+  const photo = getPublicationPhoto(state);
   const hasStory = Boolean(article.headline || article.lead || article.body);
   const editable = field => onEdit ? <button type="button" className="paper-edit" onClick={() => onEdit(field)} aria-label={`Editar ${articleFields.find(([key]) => key === field)[1].toLowerCase()}`} title="Editar en la redacción"><PenLine size={14} /></button> : null;
   const selection = field => ({ "data-paper-field": field, "data-active": activeField === field });
@@ -38,7 +40,10 @@ export default function Newspaper({ state, compact = false, model = false, onEdi
         {editable("body")}
       </div>
       {!article.closing && activeField === "closing" && <div className="closing-guide screen-only" {...selection("closing")}>El cierre aparecerá aquí.{editable("closing")}</div>}
-      {plan.source && <div className="edition-source"><strong>Fuentes consultadas</strong><p>{plan.source}</p></div>}
+      {(plan.source || activity) && <div className="edition-source">
+        {plan.source && <><strong>Fuentes consultadas</strong><p>{plan.source}</p></>}
+        {activity && <p>Publicación de referencia: <a href={activity.source} target="_blank" rel="noreferrer">{activity.title}</a></p>}
+      </div>}
       <footer className="edition-footer"><span>El Diario Escolar</span><span>{model ? "Ejemplo para aprender" : "Comunidad · Aprendizaje · Información"}</span></footer>
       <p className="edition-app-credit">{institution.credit}</p>
     </article>

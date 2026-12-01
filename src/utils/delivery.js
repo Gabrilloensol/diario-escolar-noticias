@@ -1,5 +1,6 @@
 import { institution } from "../data/institution.js";
 import { reviewPrompts } from "./editorial.js";
+import { getSchoolActivity } from "../data/schoolActivities.js";
 
 const text = value => typeof value === "string" ? value.trim() : "";
 const line = value => text(value).replace(/[\r\n\t]+/g, " ");
@@ -8,6 +9,7 @@ export const MAILTO_SAFE_LENGTH = 1800;
 export function prepareDelivery(state, includeReview = false) {
   const article = state.article || {};
   const student = state.student || {};
+  const activity = getSchoolActivity(state.plan?.activityId);
   const subject = Array.from(`Noticia escolar: ${line(article.headline) || "Borrador"} | ${line(student.name) || "Estudiante"}`).slice(0, 160).join("");
   const body = [
     `Profesor ${institution.teacher}:`, "", "Comparto mi noticia escolar para su revisión.",
@@ -17,6 +19,7 @@ export function prepareDelivery(state, includeReview = false) {
     `Fecha de edición: ${text(student.date) || "Sin fecha registrada"}`, "",
     ...["headline", "standfirst", "lead", "body", "closing"].flatMap(key => text(article[key]) ? [text(article[key]), ""] : []),
     ...(text(state.plan?.source) ? [`Fuentes consultadas: ${text(state.plan.source)}`, ""] : []),
+    ...(activity ? [`Publicación de referencia: ${activity.title} (${activity.source})`, ""] : []),
     ...(text(article.caption) ? [`Pie de fotografía: ${text(article.caption)}`, ""] : []),
     ...(includeReview ? ["PAUTA DE REVISIÓN DEL ESTUDIANTE", ...reviewPrompts.map(([key, title]) => `${title}: ${state.checks?.[key] ? "Marcado como revisado" : "Pendiente"}. ${text(state.reviewEvidence?.[key]) || "Sin evidencia registrada."}`), ""] : []),
     "La fotografía y otros archivos no se adjuntan automáticamente."

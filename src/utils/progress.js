@@ -1,5 +1,6 @@
 import { badges, reviewCriteria, steps } from "../data/learningPath.js";
 import { reviewPrompts } from "./editorial.js";
+import { getSchoolActivity } from "../data/schoolActivities.js";
 
 const countFilled = (values) => values.filter((value) => String(value || "").trim().length > 0).length;
 
@@ -74,6 +75,7 @@ export function feedbackForField(name, value) {
 
 export function buildFullText(state, unlockedBadges) {
   const article = state.article;
+  const activity = getSchoolActivity(state.plan.activityId);
   return [
     "EL DIARIO ESCOLAR",
     `Estudiante: ${state.student.name || "Sin nombre"}`,
@@ -92,6 +94,7 @@ export function buildFullText(state, unlockedBadges) {
     `Pie de imagen: ${article.caption || "Pendiente"}`,
     "",
     "DATOS DE REPORTEO",
+    ...(activity ? [`Publicación de referencia: ${activity.title} (${activity.source})`] : []),
     `Que: ${state.plan.what || state.plan.topic || "Pendiente"}`,
     `Quien: ${state.plan.who || "Pendiente"}`,
     `Cuando: ${state.plan.when || "Pendiente"}`,
